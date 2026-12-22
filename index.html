@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oakville Dads directory</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#0d4d8b"><meta name="description" content="Oakville Dads: member businesses approved by dads, food and drink specials, and what's on for the kids.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d4d8b"><meta name="description" content="Oakville Dads: member businesses recommended by dads, food and drink specials, and what's on for the kids.">
 <!-- FIREBASE CONFIG: paste your project's values here, the same way as in the Force Elite app. -->
 <script>
 var FIREBASE_CONFIG = {
@@ -64,6 +64,7 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 <a href="#directory"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM8 9V5h8v4M4 14h16"/></svg>Directory</a>
 <a href="#eat"><svg viewBox="0 0 24 24"><path d="M5 8h11v12H5zM16 11h4v6h-4M5 8c0-5 11-5 11 0M9 12v5M12 12v5"/></svg>Specials</a>
 <a href="#kids"><svg viewBox="0 0 24 24"><path d="M7 3v10l10 2v3H6zM4 21h16M10 18v3M15 18v3"/></svg>Kids</a>
+<a href="#dadsvote"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8"/></svg>Dadsvote</a>
 <a href="#board"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Board</a>
 </nav>
 
@@ -74,7 +75,7 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 .hero .w{position:relative;padding-block:14px 46px;display:grid;gap:14px}.sh{width:min(56vw,220px);aspect-ratio:1;margin:auto;filter:drop-shadow(0 8px 10px #04254680)}@media(min-width:700px){.hero .w{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:30px 56px}.sh{order:2;width:clamp(240px,30vw,350px)}}
 .hero h1{font-size:clamp(32px,6vw,52px)}.hero p{max-width:34ch;margin-top:6px;font-size:17px}
 .find{display:flex;margin-top:18px;max-width:560px;gap:8px}.find input{background:#fff;color:#0b2138;border-color:#fff}.find input::placeholder{color:#52657a}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vote{display:block;background:var(--lake);color:#fff;text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:10px;border-bottom:5px solid var(--gold)}.vote b{display:block;font-size:22px;font-weight:900;line-height:1.2}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tiles a{background:var(--pale);color:var(--ink);text-decoration:none;border-radius:12px;padding:15px;min-height:88px}.tiles b{display:block;font-size:18px;line-height:1.2}.tiles span{font-size:14px;color:var(--soft)}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}.hd a{font-weight:700;padding-block:8px}
 .ask{background:var(--lake);color:#fff}.ask .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}.ask p{max-width:52ch;margin-top:6px}
@@ -90,7 +91,7 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 <form class="find" id="hf" role="search"><input id="hq" type="search" aria-label="Search everything" placeholder="Try furnace, wings or skating"><button class="btn p">Search</button></form></div></div>
 </div>
 <div class="w sec" id="results" hidden><div class="hd"><h2 id="rh"></h2><button class="btn" id="rc">Clear search</button></div><div class="grid" id="rl"></div></div>
-<div class="w sec"><div class="tiles">
+<div class="w sec"><a class="vote" href="#dadsvote"><b>Dadsvote 2025</b><span>The best wings, pizza, steak and more, as voted by the dads</span></a><div class="tiles">
 <a href="#directory"><b>Business directory</b><span>Hire a dad from the group</span></a>
 <a href="#eat"><b>Food and drink</b><span>Specials by day</span></a>
 <a href="#kids"><b>Christmas and kids</b><span>What's on this break</span></a>
@@ -107,11 +108,11 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 </section>
 
 <section id="v-directory" class="view w sec" hidden>
-<h1 style="font-size:clamp(32px,5vw,44px)">Business directory</h1><p class="sub">Members of Oakville Dads, ranked by how many dads approve them. A business with 0 approvals hasn't been backed by anyone in the group yet. Get your own quotes and check licences before you hire.</p>
+<h1 style="font-size:clamp(32px,5vw,44px)">Business directory</h1><p class="sub">Members of Oakville Dads, ranked by Recos. A Reco means a dad has used them and recommends them. 0 Recos means nobody in the group has vouched for them yet. Get your own quotes and check licences before you hire.</p>
 <div style="margin-top:14px"><button class="btn p" data-add>Add my business</button></div><div id="queue"></div>
 <div style="margin-top:16px;max-width:560px"><input id="dq" type="search" aria-label="Search businesses" placeholder="Search a trade, name or need"></div>
 <div class="chips" id="dc"></div><p class="small" id="dn" aria-live="polite"></p><div class="grid" id="dlist"></div>
-<div class="sec"><h2>More categories on the website</h2><p class="sub">These open on oakvilledads.com until their listings are moved in here.</p><div id="more" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"></div></div>
+<div class="sec" id="adm" hidden></div>
 <p class="small" id="mode"></p>
 </section>
 
@@ -121,7 +122,7 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 <h1 style="font-size:clamp(32px,5vw,44px)">Food and drink specials</h1><p class="sub">Checked online December 21, 2026. Holiday hours can change deals, so call before you round up the boys.</p>
 <div class="chips" id="sd"></div><div class="chips" id="sf" style="padding-top:2px"></div><div class="grid" id="slist"></div>
 <style>.fav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px;margin-top:14px}.fav div{border-top:1px solid var(--line);padding:11px 0}.fav b{display:block}</style>
-<div class="sec"><h2>The group's favourites</h2><p class="sub">Top three in each category, from the favourites list on oakvilledads.com.</p><div class="fav" id="fav"></div></div>
+<a class="vote" href="#dadsvote" style="margin:28px 0"><b>Dadsvote 2025</b><span>The best wings, pizza, steak and more, as voted by the dads</span></a>
 <button class="btn p" data-c="deal">Share a special</button>
 </div></section>
 
@@ -129,6 +130,13 @@ nav a[aria-current]{color:#fff;box-shadow:inset 0 4px var(--gold)}
 <h1 style="font-size:clamp(32px,5vw,44px)">Christmas and kids</h1><p class="sub">Dated events drop off once they're over. Check the link for times and tickets before you load the car.</p>
 <div class="chips" id="kc"></div><div class="grid" id="klist"></div>
 <div class="sec"><button class="btn p" data-c="kids">Suggest an activity</button></div>
+</section>
+
+<section id="v-dadsvote" class="view" hidden>
+<style>.vh{background:var(--lake);color:#fff}.vh h1{font-size:clamp(38px,8vw,62px)}.vh p{margin-top:8px;max-width:46ch;font-size:17px}.vh i{display:block;width:84px;height:6px;border-radius:3px;background:var(--gold);margin-top:16px}
+.pick h3{font-size:22px;font-weight:900}.pick ul{list-style:none;margin:4px 0 0;padding:0}.pick li{padding:9px 0;border-top:1px solid var(--line);font-size:17px;font-weight:600}</style>
+<div class="vh"><div class="w sec"><h1>Dadsvote 2025</h1><p>The group voted on the best in town. Here are the top three in each of 13 categories. The Firehall made three lists, more than anyone else.</p><i></i></div></div>
+<div class="w sec"><div class="grid" id="fav"></div><h2 style="margin-top:36px">Next Dadsvote: 2027</h2><p class="sub">Think a spot got robbed? Start making your case now.</p><button class="btn p" data-c="vote" style="margin-top:16px">Make your case in the group</button></div>
 </section>
 
 <section id="v-board" class="view w sec" hidden>
@@ -196,7 +204,7 @@ const CATS=['Home and trades','Plumbing','Heating and cooling','Automotive','Kid
 /* ---- Business listings: category, name, person, description, phone, email, listing page, search words ---- */
 const BIZ=[].map(a=>({c:a[0],n:a[1],p:a[2],d:a[3],t:a[4],e:a[5],u:a[6].startsWith('http')?a[6]:O+a[6],own:a[6].startsWith('http'),k:a[7]}));
 for(const b of BIZ)b.key=bkey(b.n);
-const MORE=[['Real estate','realestate'],['Mortgages and lending','mortgages'],['Insurance','insurance'],['Finance','finance'],['Wealth management','wealth'],['IT and networks','networksystemsit'],['Technology','technology'],['Design, web and media','designwebmedia'],['Marketing','marketing'],['Staffing','staffingrecruiting'],['Travel and cottages','travelcottagesvacation'],['Entertainment','entertainment'],['Lifestyle','lifestyle'],['Artisan','artisan']];
+const MORE=[];
 /* ---- Specials: venue, area, days (0=Sun), start hour, end hour, when, deal, tags, link ---- */
 const A=[0,1,2,3,4,5,6],WK=[1,2,3,4,5],PU='https://theoakvillepump.com/daily-specials/',FH='https://oakvilledigest.ca/places/the-firehall/',SM='https://stateandmain.ca',KE='https://www.kelseys.ca/en/locations/on/oakville/3549-wyecroft-road',WB='https://wingbeerspecials.com/oakville',FD='https://foodndrinkdeals.com/oakville';
 const UP='Upper Middle Rd E',HB='Hays Blvd',KW='Wyecroft Rd',BV='Bronte Village',WP='Winston Park Dr',CR='Cornwall Rd';
@@ -231,7 +239,7 @@ const SP=[
 ['Symposium Cafe','Upper Middle Rd W',WK,0,16,'Lunch','Lunch specials, $14.95','food','https://symposiumcafe.com/locations/oakville-restaurants'],
 ['Symposium Cafe','Upper Middle Rd W',A,16,21,'Early evening','Early bird dinner, $24.95','food','https://symposiumcafe.com/locations/oakville-restaurants']
 ].map(a=>({v:a[0],r:a[1],d:a[2],s:a[3],x:a[4],w:a[5],o:a[6],g:a[7],u:a[8]}));
-const FAV=[['Wings','Firehall, Wingery, Tin Cup'],['Pizza',"Peppino's, The Boot, Son of a Peach"],['Family',"Plank, Firehall, Mo's Family Restaurant"],['Steak','The Keg, Olivers, Chop'],['Sushi','Wasabi and Teriyaki, YAME Sushi, Niwa'],['Thai','Celadon House, Spoon and Fork, Salad Thai'],['Indian and Southeast Asian','Maurya, Coriander Green, Spice and Saffron'],['Chinese',"Cynthia's, Pearl Oakville, Red Chillie"],['Latin','Por Vida, Machu Picchu, Casa Mia'],['British','Kings Arms, Beertown, Queenshead'],['Poutine',"Tin Cup, Firehall, Mo's Family Restaurant"],['Fine dining','Cucci, Hexagon, Piano Piano'],['Barber',"Village Cigar, Goldwyn & Sons, Barbers Mark"]];
+const FAV=[["Wings", ["Firehall", "Wingery", "Tin Cup"]], ["Pizza", ["Peppino's", "The Boot", "Son of a Peach"]], ["Family", ["Plank", "Firehall", "Mo's Family Restaurant"]], ["Steak", ["The Keg", "Olivers", "Chop"]], ["Poutine", ["Tin Cup", "Firehall", "Mo's Family Restaurant"]], ["British", ["Kings Arms", "Beertown", "Queenshead"]], ["Sushi", ["Wasabi and Teriyaki", "YAME Sushi", "Niwa Japanese Restaurant"]], ["Thai", ["Celadon House", "Spoon and Fork", "Salad Thai"]], ["Southeast Asian and Indian", ["Maurya", "Coriander Green", "Spice and Saffron"]], ["Chinese", ["Cynthia's", "Pearl Oakville", "Red Chillie"]], ["Latin", ["Por Vida", "Machu Picchu", "Casa Mia"]], ["Fine dining", ["Cucci", "Hexagon", "Piano Piano"]], ["Barber shop", ["Village Cigar", "Goldwyn & Sons", "Barbers Mark"]]];
 /* ---- Kids: name, start, end (YYYY-MM-DD), when, place, note, tags, link ---- */
 const V='https://visitoakville.com/events/';
 const KD=[
@@ -256,7 +264,7 @@ let sav=new Set();try{sav=new Set(JSON.parse(localStorage.getItem('od-saved')||'
 const lk=(u,t)=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 const bizC=b=>{const c=S.counts,n=c?c[b.key]||0:null,mine=S.mine.has(b.key),own=S.me&&b.owner==S.me.id,L=S.pic(b.logo),P=S.pic(b.photo);
 const np=[b.logo,b.photo].filter(Boolean).join(' ');
-return `<article class="card biz"${np?` data-key="${b.key}" data-pics="${esc(np)}"`:''}>${P?`<img class="pic" src="${esc(P)}" alt="Photo from ${esc(b.n)}" loading="lazy">`:b.photo?'<div class="pic" style="background:var(--pale)"></div>':''}<div class="bh">${L?`<img class="logo" src="${esc(L)}" alt="" loading="lazy">`:`<span class="logo" aria-hidden="true">${esc(b.n.split(/\s+/).filter(w=>/^[a-z0-9]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>`}<div><span class="tag">${esc(b.c)}</span><h3>${esc(b.n)}</h3>${b.p?`<p class="small">${esc(b.p)}</p>`:''}</div></div>${b.d?`<p>${esc(b.d)}</p>`:''}${n==null?'':`<p class="ap${n?'':' no'}"><b>${n}</b>${n==1?'dad approves':n?'dads approve':'approvals'}</p>`}${b.e?`<p class="small" style="overflow-wrap:anywhere">${esc(b.e)}</p>`:''}<div class="act">${own?`<button class="btn p" data-edit="${b.key}">Edit my listing</button>`:mine?'<button class="btn" disabled>You approved</button>':`<button class="btn p" data-ok="${b.key}" aria-label="Approve ${esc(b.n)}">Approve</button>`}${b.t?`<a class="btn" href="tel:${b.t.replace(/\D/g,'')}">${esc(b.t)}</a>`:''}${b.u?lk(b.u,b.own?'Website':'More info'):''}<button class="btn" data-save="${esc(b.n)}" aria-pressed="${sav.has(b.n)}">${sav.has(b.n)?'Saved':'Save'}</button>${S.me?.admin?`<button class="btn" data-hide="${b.key}">Remove</button>`:''}</div></article>`};
+return `<article class="card biz"${np?` data-key="${b.key}" data-pics="${esc(np)}"`:''}>${P?`<img class="pic" src="${esc(P)}" alt="Photo from ${esc(b.n)}" loading="lazy">`:b.photo?'<div class="pic" style="background:var(--pale)"></div>':''}<div class="bh">${L?`<img class="logo" src="${esc(L)}" alt="" loading="lazy">`:`<span class="logo" aria-hidden="true">${esc(b.n.split(/\s+/).filter(w=>/^[a-z0-9]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>`}<div><span class="tag">${esc(b.c)}</span><h3>${esc(b.n)}</h3>${b.p?`<p class="small">${esc(b.p)}</p>`:''}</div></div>${b.d?`<p>${esc(b.d)}</p>`:''}${n==null?'':`<p class="ap${n?'':' no'}"><b>${n}</b>${n==1?'Reco':'Recos'}</p>`}${b.e?`<p class="small" style="overflow-wrap:anywhere">${esc(b.e)}</p>`:''}<div class="act">${own?`<button class="btn p" data-edit="${b.key}">Edit my listing</button>`:mine?'<button class="btn" disabled>Reco given</button>':`<button class="btn p" data-ok="${b.key}" aria-label="Give ${esc(b.n)} a Reco">Reco</button>`}${b.t?`<a class="btn" href="tel:${b.t.replace(/\D/g,'')}">${esc(b.t)}</a>`:''}${b.u?lk(b.u,b.own?'Website':'More info'):''}<button class="btn" data-save="${esc(b.n)}" aria-pressed="${sav.has(b.n)}">${sav.has(b.n)?'Saved':'Save'}</button>${S.me?.admin?`<button class="btn" data-hide="${b.key}">Remove</button>`:''}</div></article>`};
 const on=(s,day)=>{const n=now(),h=n.getHours()+n.getMinutes()/60;return day==n.getDay()&&s.x-s.s<24&&(h>=s.s&&h<s.x||/9 to close/.test(s.w)&&h>=21)};
 const spC=(s,day)=>`<article class="card">${on(s,day)?'<span class="tag hot">On now</span>':''}<h3>${esc(s.o)}</h3><p><b>${esc(s.v)}</b>, ${esc(s.r)}</p><p class="small">${esc(s.w)}${s.d.length==7?', every day':s.d.length==5?', weekdays':''}</p><div class="act">${lk(s.u,'Check the deal')}</div></article>`;
 const kC=k=>`<article class="card"><span class="tag">${esc(k.w)}${/free/.test(k.g)?', free':''}</span><h3>${esc(k.n)}</h3><p class="small">${esc(k.l)}</p><p>${esc(k.d)}</p><div class="act">${lk(k.u,'Details')}</div></article>`;
@@ -271,14 +279,13 @@ const c=S.counts||{};return l.sort((a,b)=>(c[b.key]||0)-(c[a.key]||0))};
 let dc='all';
 const drawD=()=>{const q=$('dq').value,l=all().filter(b=>(dc=='all'||dc=='saved'&&sav.has(b.n)||b.c==dc)&&hit(bt(b),q));$('dn').textContent=l.length+(l.length==1?' business':' businesses');$('dlist').innerHTML=l.map(bizC).join('')||`<div class="card"><h3>${dc=='saved'?'Nothing saved yet':'No member listed for that'}</h3><p>${dc=='saved'?'Tap Save on a business to keep it here on this phone.':'Ask the group. Somebody knows a guy.'}</p><div class="act"><button class="btn p" data-c="ask">Ask for a referral</button></div></div>`};
 chips('dc',[['all','All'],['saved','Saved'],...CATS.map(c=>[c,c])],dc,v=>{dc=v;drawD()});$('dq').oninput=drawD;drawD();
-$('more').innerHTML=MORE.map(m=>lk(O+m[1]+'/',m[0])).join('');
 
 let sd=now().getDay(),sf='';
 const day=(d,f)=>SP.filter(s=>s.d.includes(d)&&(!f||s.g.includes(f))).sort((a,b)=>on(b,d)-on(a,d)||a.d.length-b.d.length);
 const drawS=()=>{$('slist').innerHTML=day(sd,sf).map(s=>spC(s,sd)).join('')||`<div class="card"><h3>None listed for ${D[sd]}</h3><p>Try another day, or share one you know about.</p></div>`};
 chips('sd',A.map(i=>(sd+i)%7).map((d,i)=>[d,i?D[d]:'Today']),sd,v=>{sd=+v;drawS()});
 chips('sf',[['','Everything'],['wings','Wings'],['kids','Kids deals'],['drinks','Drinks'],['food','Food']],'',v=>{sf=v;drawS()});drawS();
-$('fav').innerHTML=FAV.map(f=>`<div><b>${f[0]}</b>${esc(f[1])}</div>`).join('');
+const vC=f=>`<article class="card pick"><h3>${esc(f[0])}</h3><ul>${f[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`;$('fav').innerHTML=FAV.map(vC).join('');
 
 const live=KD.filter(k=>!k.z||k.z>=iso(now())),soon=live.filter(k=>k.z).sort((a,b)=>a.z<b.z?-1:1);
 let kf='';const drawK=()=>{$('klist').innerHTML=[...soon,...live.filter(k=>!k.z)].filter(k=>!kf||k.g.includes(kf)).map(kC).join('')||'<div class="card"><h3>Nothing listed right now</h3><p>Know of something? Suggest it below.</p></div>'};
@@ -298,7 +305,7 @@ const setB=k=>{const b=BB[k];$('bb').innerHTML=`<h2 style="margin-top:18px">${b[
 chips('bc',[['ask','Ask the dads'],['free','Free stuff'],['hiring','Hiring'],['advice','Dad talk']],'ask',setB);setB('ask');
 
 /* ---- Composer ---- */
-const K={ask:['Referral wanted','Who or what do you need?','Looking for a recommendation: '],free:['Giving away','What are you giving away?','FREE to a good home: '],want:['Looking for','What are you after?','Looking for: '],hire:['Hiring','What is the job?','Hiring: '],work:['Looking for work','What work do you do?','Available for work: '],kids:['Kids activity','What is the activity?','Something to do with the kids: '],deal:['Food or drink special','What is the special, and where?','Special worth knowing: '],advice:['Dad talk','What is on your mind?','Question for the dads: ']};
+const K={vote:['Dadsvote','Which spot, and for what?','Dadsvote 2027, I\'m calling it: '],ask:['Referral wanted','Who or what do you need?','Looking for a recommendation: '],free:['Giving away','What are you giving away?','FREE to a good home: '],want:['Looking for','What are you after?','Looking for: '],hire:['Hiring','What is the job?','Hiring: '],work:['Looking for work','What work do you do?','Available for work: '],kids:['Kids activity','What is the activity?','Something to do with the kids: '],deal:['Food or drink special','What is the special, and where?','Special worth knowing: '],advice:['Dad talk','What is on your mind?','Question for the dads: ']};
 $('ck').innerHTML=Object.entries(K).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 const post=()=>{const k=$('ck').value,v=x=>$(x).value.trim();return K[k][2]+(v('cw')||'...')+(v('cd')?'\n\n'+v('cd'):'')+(v('ca')?'\n\nArea: '+v('ca'):'')+(k=='ask'?'\n\nWho have you used, and would you hire them again?':k=='free'?'\n\nPorch pickup. Comment if you want it.':'')};
 const comp=()=>{const k=$('ck').value;$('cl1').textContent=K[k][1];$('pv').textContent=post();$('ch').textContent='Nothing is posted from here. Copy it, then paste it in the group.'};
@@ -309,14 +316,14 @@ $('dx').onclick=()=>$('dg').close();
 $('cc').onclick=async()=>{try{await navigator.clipboard.writeText(post());$('ch').textContent='Copied. Now paste it in.'}catch(e){getSelection().selectAllChildren($('pv'));$('ch').textContent='Press and hold the highlighted text to copy it.'}};
 
 /* ---- Search everything ---- */
-const find=()=>{const q=$('hq').value.trim();$('results').hidden=!q;if(!q)return;const h=[...all().filter(b=>hit(bt(b),q)).map(bizC),...SP.filter(s=>hit([s.v,s.o,s.g,s.r].join(' '),q)).map(s=>spC(s,-1).replace('<h3>',`<span class="tag">${s.d.length==7?'Every day':s.d.length==5?'Weekdays':s.d.map(d=>D[d]).join(', ')}</span><h3>`)),...live.filter(k=>k.g!='dad'&&hit([k.n,k.l,k.d,k.g].join(' '),q)).map(kC),...[...SUP,...LOC].filter(r=>hit(r[0]+' '+r[1],q)).map(rC)];$('rh').textContent=h.length+(h.length==1?' match for ':' matches for ')+q;$('rl').innerHTML=h.join('')||'<div class="card"><h3>Nothing listed for that yet</h3><p>Ask the group instead.</p><div class="act"><button class="btn p" data-c="ask">Ask for a referral</button></div></div>'};
+const find=()=>{const q=$('hq').value.trim();$('results').hidden=!q;if(!q)return;const h=[...all().filter(b=>hit(bt(b),q)).map(bizC),...SP.filter(s=>hit([s.v,s.o,s.g,s.r].join(' '),q)).map(s=>spC(s,-1).replace('<h3>',`<span class="tag">${s.d.length==7?'Every day':s.d.length==5?'Weekdays':s.d.map(d=>D[d]).join(', ')}</span><h3>`)),...FAV.filter(f=>hit(f[0]+' best '+f[1].join(' '),q)).map(f=>vC(['Dadsvote 2025: '+f[0],f[1]])),...live.filter(k=>k.g!='dad'&&hit([k.n,k.l,k.d,k.g].join(' '),q)).map(kC),...[...SUP,...LOC].filter(r=>hit(r[0]+' '+r[1],q)).map(rC)];$('rh').textContent=h.length+(h.length==1?' match for ':' matches for ')+q;$('rl').innerHTML=h.join('')||'<div class="card"><h3>Nothing listed for that yet</h3><p>Ask the group instead.</p><div class="act"><button class="btn p" data-c="ask">Ask for a referral</button></div></div>'};
 $('hq').oninput=find;$('hf').onsubmit=e=>{e.preventDefault();find();if(!$('results').hidden)$('results').scrollIntoView()};$('rc').onclick=()=>{$('hq').value='';find()};
 
 /* ---- Approvals and listings: one store, two back ends ---- */
 const redraw=()=>{const f=document.activeElement,key=f?.dataset?.ok;drawD();if($('hq').value.trim())find();if(key)document.querySelector(`#dlist [data-ok="${key}"],#dlist article button:disabled`)?.focus({preventScroll:true});
 S.watch?.();$('acct').textContent=S.me?(S.mode=='web'?'Sign out':'Signed in'):'Sign in';$('acct').hidden=S.mode!='web';
-$('mode').textContent=S.mode=='test'?'Test version. Approvals and listings made here are for trying it out and won\'t carry over to the live app.':S.mode=='off'?'Approvals and new listings need the live app or a signed-in tester.':'';
-$('queue').innerHTML=S.me?.admin&&S.claims.length?`<div class="warn"><b>Dads asking for their listing</b>${S.claims.map((c,i)=>`<div class="foot" style="margin-top:8px;align-items:center"><span>${esc(c.who)} says he owns <b>${esc(all().find(b=>b.key==c.key)?.n||c.key)}</b></span><button class="btn p" data-cl="${i}">Give it to him</button><button class="btn" data-cn="${i}">Decline</button></div>`).join('')}</div>`:''};
+$('mode').textContent=S.mode=='test'?'Test version. Recos and listings made here are for trying it out and won\'t carry over to the live app.':S.mode=='off'?'Recos and new listings need the live app or a signed-in tester.':'';
+$('adm').hidden=!(S.me?.admin&&S.bulk);$('queue').innerHTML=S.me?.admin&&S.claims.length?`<div class="warn"><b>Dads asking for their listing</b>${S.claims.map((c,i)=>`<div class="foot" style="margin-top:8px;align-items:center"><span>${esc(c.who)} says he owns <b>${esc(all().find(b=>b.key==c.key)?.n||c.key)}</b></span><button class="btn p" data-cl="${i}">Give it to him</button><button class="btn" data-cn="${i}">Decline</button></div>`).join('')}</div>`:''};
 const DUP='That business or phone number is already listed.',OFF='Can\'t reach the directory right now. Try again in a minute.';
 const oops=e=>{const m=String(e?.message||'');return e?.code=='23505'||/duplicate/i.test(m)?DUP:/BAD_CODE/.test(m)?'That group code isn\'t right. Check the post in the Facebook group.':/too-many/.test(e?.code)?'Too many tries. Wait a few minutes and try again.':/weak-password/.test(e?.code)?'Use a password with at least 6 characters.':/wrong-password|invalid-(login-)?credential/.test(e?.code)?'That email already has an account and the password doesn\'t match. Try again, or tap Forgot password.':/popup|not-supported|cancelled/.test(e?.code)?'Google sign-in didn\'t finish. Try again, or use your email below.':e?.show||OFF};
 
@@ -343,6 +350,8 @@ S.edit=async(k,r)=>{const o=S.rows[k]||{},v={...pics(k,r,o),[`businesses/${k}/ca
 S.claim=k=>patch({[`claims/${k}/${u.uid}`]:S.me.name});
 S.settle=async(c,y)=>{const v={['claims/'+c.key]:null};if(y){v[`businesses/${c.key}/owner`]=c.id;if(await get(`approvals/${c.id}/${c.key}`,1)){v[`approvals/${c.id}/${c.key}`]=null;v['counts/'+c.key]=inc(-1)}}else{delete v['claims/'+c.key];v[`claims/${c.key}/${c.id}`]=null}await patch(v)};
 S.hide=b=>patch({[`businesses/${b.key}/hidden`]:true});
+/* Admin loads a listings file. It only adds and fills gaps: Recos, removed listings and anything a dad owns stay as they are */
+S.bulk=async j=>{const[b,ph]=await Promise.all([get('businesses',1),get('phones',1)]),B=b||{},P={...(ph||{})},v={};let add=0,fill=0;for(const[k,r]of Object.entries(j.businesses||{})){const o=B[k],free=r.phone&&!P[r.phone];if(o&&(o.owner||o.hidden))continue;if(!o){v['businesses/'+k]={name:r.name,category:r.category,...(free?{phone:r.phone}:{})};add++}else if(!o.phone&&free){v[`businesses/${k}/phone`]=r.phone;fill++}if(free&&(!o||!o.phone)){v['phones/'+r.phone]=k;P[r.phone]=k}if(j.details?.[k])v['content/details/'+k]=j.details[k]}await patch(v);return{add,fill}};
 S.stage=()=>!u?1:!u.emailVerified?2:3;S.email=()=>u?.email||'';S.nick=()=>u?.displayName||'';
 S.google=async()=>{u=(await au.signInWithPopup(new firebase.auth.GoogleAuthProvider)).user;await S.load()};
 S.mail=async(e,p)=>{try{u=(await au.createUserWithEmailAndPassword(e,p)).user;await u.sendEmailVerification()}catch(x){if(x.code!='auth/email-already-in-use')throw x;u=(await au.signInWithEmailAndPassword(e,p)).user;if(!u.emailVerified)await u.sendEmailVerification().catch(()=>{})}await S.load()};
@@ -366,10 +375,13 @@ S.settle=async(c,y)=>{if(y)await S.edit(c.key,{owner_id:c.id});await db.doc('cla
 redraw();
 (async()=>{try{if(self.FIREBASE_CONFIG&&!/^REPLACE/.test(FIREBASE_CONFIG.apiKey)&&self.firebase){await fire(FIREBASE_CONFIG)}else if($('gate'))gate('The app isn\'t connected to its database yet.');else if(self.claude?.use)await test()}catch(e){S.counts=null;redraw();$('mode').textContent=OFF;gate(OFF)}})();
 
+$('adm').innerHTML='<h2>Admin: load listings</h2><p class="sub">Choose new-listings.json. It adds what\'s missing and never overwrites Recos or a listing a dad owns.</p><div class="drop" style="grid-template-columns:1fr;border:0;padding:0"><div><input type="file" id="bf" accept=".json,application/json"><label class="btn p" for="bf">Choose file</label></div></div><p id="bm" role="status" style="font-weight:700"></p>';
+$('bf').onchange=async()=>{const f=$('bf').files[0];$('bf').value='';if(!f)return;$('bm').textContent='Loading';let j;try{j=JSON.parse(await f.text());if(!j.businesses||j.private)throw 0}catch(e){$('bm').textContent='That isn\'t the right file. Choose new-listings.json.';return}try{const r=await S.bulk(j);$('bm').textContent=`Done. Added ${r.add} businesses and filled in ${r.fill} phone numbers. Refreshing.`;setTimeout(()=>location.reload(),2500)}catch(e){$('bm').textContent=e.code==401||e.code==403?'The database said no. Publish the new database-rules.json in Firebase first, then try again.':OFF}};
+
 /* ---- Sign in ---- */
 let next=null,step=1;
 const ss=n=>{step=n;for(const i of[1,2,3])$('s'+i).hidden=i!=n;$('sr').textContent='';$('sg').textContent=['Continue with email','I tapped the link','Join the group'][n-1];$('st').textContent=['Sign in','Check your email','Almost in'][n-1];if(n==2)$('sm').textContent='We sent a link to '+S.email()+'. Tap it, then come back here. Check your junk folder too.';if(n==3&&!$('sn').value)$('sn').value=S.nick()};
-const need=f=>{if(S.me)return f();if(S.mode=='web'){next=f;ss(S.stage());$('si').showModal()}else say('Approvals and new listings open when the live app launches.',4000)};
+const need=f=>{if(S.me)return f();if(S.mode=='web'){next=f;ss(S.stage());$('si').showModal()}else say('Recos and new listings open when the live app launches.',4000)};
 const onward=()=>{if(S.me){$('si').close();const f=next;next=null;f?.()}else ss(S.stage())};
 const go1=async f=>{const l=[$('sg'),$('gg')];for(const b of l)b.disabled=true;$('sr').textContent='';try{await f()}catch(x){$('sr').textContent=oops(x)}for(const b of l)b.disabled=false};
 $('gg').onclick=()=>go1(async()=>{await S.google();onward()});
@@ -382,9 +394,9 @@ for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>b.closest('di
 
 /* ---- Approve: one tap, once per dad ---- */
 const busy=new Set;
-const approve=k=>need(async()=>{const b=all().find(x=>x.key==k);if(!b||busy.has(k)||S.mine.has(k))return;if(b.owner&&b.owner==S.me.id)return say('You can\'t approve your own business');busy.add(k);
+const approve=k=>need(async()=>{const b=all().find(x=>x.key==k);if(!b||busy.has(k)||S.mine.has(k))return;if(b.owner&&b.owner==S.me.id)return say('You can\'t give your own business a Reco');busy.add(k);
 const put=(d)=>{S.counts={...S.counts,[k]:Math.max(0,(S.counts?.[k]||0)+d)};d>0?S.mine.add(k):S.mine.delete(k);redraw()};put(1);
-try{await S.approve(k);say('Approved ',8000);const u=document.createElement('button');u.textContent='Undo';u.onclick=async()=>{$('say').hidden=true;put(-1);try{await S.undo(k)}catch(e){put(1);say(OFF)}};$('say').append(u)}catch(e){if(e?.code!='23505'){put(-1);say(OFF)}else S.load()}busy.delete(k)});
+try{await S.approve(k);say('Reco given ',8000);const u=document.createElement('button');u.textContent='Undo';u.onclick=async()=>{$('say').hidden=true;put(-1);try{await S.undo(k)}catch(e){put(1);say(OFF)}};$('say').append(u)}catch(e){if(e?.code!='23505'){put(-1);say(OFF)}else S.load()}busy.delete(k)});
 
 /* ---- Add or edit a listing: category, name and phone, pictures ---- */
 let W={};
@@ -410,7 +422,7 @@ if(W.s==2){if(bkey(name).length<2)return $('ae').textContent='Type your business
 const b=$('ag'),w=W;b.disabled=$('ab').disabled=true;b.textContent='Saving';$('ae').textContent='';const fresh=[];
 try{const k=w.key||bkey(name),r={category:w.cat,phone:t};for(const p of['logo','photo']){if(w[p]?.blob&&!w[p].id){w[p].id=await S.up(w[p].blob,k,p)}r[p]=w[p]?.id||null;if(r[p]&&!(w.old||[]).includes(r[p]))fresh.push(r[p])}
 if(w.key)await S.edit(k,r);else await S.add({name,...r});for(const p of w.old||[])if(p&&p!=r.logo&&p!=r.photo)S.drop(p).catch(()=>{});
-S.load().catch(()=>{});$('a4').innerHTML=`<h3 style="margin-top:14px">${w.key?'Changes saved.':esc(name)+' is live.'}</h3><p class="sub">${w.key?'Every dad sees the new version.':'It starts at 0 approvals. Ask dads you\'ve done work for to open the app and tap Approve.'}</p>`;as(4)}catch(e){as(3);const m=oops(e);if(m==DUP)as(2);$('ae').textContent=m}b.disabled=$('ab').disabled=false};
+S.load().catch(()=>{});$('a4').innerHTML=`<h3 style="margin-top:14px">${w.key?'Changes saved.':esc(name)+' is live.'}</h3><p class="sub">${w.key?'Every dad sees the new version.':'It starts at 0 Recos. Ask dads you\'ve done work for to open the app and tap Reco.'}</p>`;as(4)}catch(e){as(3);const m=oops(e);if(m==DUP)as(2);$('ae').textContent=m}b.disabled=$('ab').disabled=false};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-ok],[data-add],[data-edit],[data-cat],[data-claim],[data-hide],[data-cl],[data-cn]');if(!t)return;const d=t.dataset;
 if(d.ok)approve(d.ok);else if('add'in d)wiz();else if(d.edit)wiz(all().find(b=>b.key==d.edit));else if(d.cat){W.cat=d.cat;as(2);$('an').focus()}
 else if(d.claim){t.disabled=true;try{await S.claim(d.claim);$('aw').innerHTML='<div class="warn"><b>Request sent.</b> An admin will check it and hand you the listing. Then you\'ll see Edit my listing on it.</div>'}catch(x){$('ae').textContent=oops(x);t.disabled=false}}
@@ -423,6 +435,6 @@ if(d.c)open(d.c,d.w??(d.c=='ask'&&$('hq').value.trim()||''));else if(d.b)setB(d.
 else if(d.save){sav.has(d.save)?sav.delete(d.save):sav.add(d.save);let ok=1;try{localStorage.setItem('od-saved',JSON.stringify([...sav]))}catch(x){ok=0}const s=sav.has(d.save);for(const b of document.querySelectorAll('[data-save]'))if(b.dataset.save==d.save){b.textContent=s?'Saved':'Save';b.setAttribute('aria-pressed',s)}say(s?ok?'Saved on this phone':'Saved until you close this page':'Removed')}});
 const go=()=>{const h=location.hash.slice(1),v=$('v-'+h)?h:'home';for(const s of document.querySelectorAll('.view'))s.hidden=s.id!='v-'+v;for(const a of document.querySelectorAll('nav a'))a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
 addEventListener('hashchange',go);go();
-addEventListener('claude:export',e=>{e.detail.setRows('#dlist',all().map(b=>({Category:b.c,Business:b.n,Approvals:S.counts?S.counts[b.key]||0:'',Contact:b.p,Description:b.d,Phone:b.t,Email:b.e,Link:b.u,Saved:sav.has(b.n)?'Yes':''})));e.detail.setRows('#slist',SP.map(s=>({Venue:s.v,Area:s.r,Days:s.d.map(d=>D[d]).join(', '),When:s.w,Deal:s.o,Link:s.u})));e.detail.setRows('#klist',live.map(k=>({Activity:k.n,When:k.w,Where:k.l,Notes:k.d,Link:k.u})))});
+addEventListener('claude:export',e=>{e.detail.setRows('#dlist',all().map(b=>({Category:b.c,Business:b.n,Recos:S.counts?S.counts[b.key]||0:'',Contact:b.p,Description:b.d,Phone:b.t,Email:b.e,Link:b.u,Saved:sav.has(b.n)?'Yes':''})));e.detail.setRows('#slist',SP.map(s=>({Venue:s.v,Area:s.r,Days:s.d.map(d=>D[d]).join(', '),When:s.w,Deal:s.o,Link:s.u})));e.detail.setRows('#klist',live.map(k=>({Activity:k.n,When:k.w,Where:k.l,Notes:k.d,Link:k.u})))});
 }</script>
 </body></html>
